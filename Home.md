@@ -14,7 +14,7 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 <br><br>
 ###2. Analisi dei requisiti
 **R1. Funzione di redirect:** Se l'utente inserisce un URL abbreviato (es. shortify.com/aa42d) il sistema deve reindirizzare immediatamente l'utente alla pagina associata all'url abbreviato (es. www.google.it).<br>
-**R1.1.** Se l'URL abbreviato non è associato ad alcuna pagina allora l'utente deve essere reindirizzato alla pagina principale di Shortify.
+**R1.1.** Se l'URL abbreviato non è associato ad alcuna pagina allora l'utente deve essere reindirizzato alla pagina principale di Shortify.<br>
 **R1.2.** La funzione di redirect deve essere eseguita in tempi estremamente stretti per garantire una navigazione fluida all'utente.
 
 **R2. Funzione di inserimento di un nuovo URL da abbreviare:** L'utente, dalla pagina principale di Shortify, deve poter inserire un URL che il sistema dovrà abbreviare automaticamente e dovrà presentare l'URL abbreviato all'utente.
@@ -31,4 +31,4 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 <br><br>
 ###3. Architettura del sistema e componenti utilizzati
 ![Architettura e componenti](http://s7.postimg.org/ldnl7mx8r/Architecture.png)
-Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client è stato progettato come una Single Page Application scritta in [AngularJS](https://angularjs.org/). L'applicazione è stata montata su un docker container contenente l'immagine di [NGINX](http://nginx.org/en/)
+Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client è stato progettato come una Single Page Application scritta in [AngularJS](https://angularjs.org/). L'applicazione è stata montata su un [docker container](https://hub.docker.com/_/nginx/) contenente l'immagine di [NGINX](http://nginx.org/en/). L'application servere le API sono state progettate in Java 8 e, per questo, ho utilizzato il framework [Spark](http://sparkjava.com/) per la costruzione di un servizio RESTful. Ho scelto di utilizzare [Redis](http://redis.io/) come database key-value per la memorizzazione degli URL e delle statistiche, la connessione tra database e application server viene gestita utilizzando [Jedis](https://github.com/xetorthio/jedis).
