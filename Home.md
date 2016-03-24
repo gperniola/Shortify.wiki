@@ -26,4 +26,9 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 
 **R5. Funzione di calcolo e visualizzazione di statistiche relative all'URL:** L'utente, dalla pagina principale di Shortify, deve poter visualizzare alcune statistiche relative all'URL come ad esempio: data di creazione dell'URL abbreviato, numero, località e browser utilizzato degli utenti che hanno cliccato sul link, data dell'ultimo click.
 
-**Vincolo1:** Il client deve essere progettato come Single Page Application (SPA). L'interfaccia utente deve risultare semplice, essenziale e intuitiva da utilizzare
+**Vincolo1:** Il client deve essere progettato come Single Page Application (SPA). L'interfaccia utente deve risultare semplice, essenziale e intuitiva da utilizzare.
+
+<br><br>
+###3. Architettura del sistema e componenti utilizzati
+![Architettura e componenti](http://s7.postimg.org/ldnl7mx8r/Architecture.png)
+Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client è stato progettato come una Single Page Application scritta in [AngularJS](https://angularjs.org/). L'applicazione è stata montata su un docker container contenente l'immagine di [NGINX](http://nginx.org/en/)
