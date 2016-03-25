@@ -53,7 +53,7 @@ Siccome le statistiche devono essere ricalcolate ogni qual volta un utente clicc
 Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) ai click e il valore è la lista di click: **`<abbreviazione o alias, Lista di Click>`**<br>
 Esempio: `<af43b,List<Click>>` `<alias,List<Click>>`
 
-####4.2. Analisi del database####
+####4.2. Analisi del database utilizzato####
 ![](http://findicons.com/files/icons/1686/led/16/cross.png)**Graph-oriented DBs** Non ci sono grafi o relazioni complesse da memorizzare, pertanto questo tipo di DB non è adatto.<br>
 ![](http://findicons.com/files/icons/1686/led/16/cross.png)**Column-oriented DBs** Questo tipo di DB memorizza e categorizza i dati per colonna, permettendo di effettuare rapidamente operazioni su particolari colonne senza dover leggere interamente ogni riga, ad esempio, calcolare la media di tutti i valori di una specifica colonna. Non è adatto per il nostro scopo.<br>
 ![](http://findicons.com/files/icons/1686/led/16/cross.png)**Document-oriented DBs** Questo tipo di DB permette di memorizzare dati in forma di documento strutturato e permettono di effettuare query sugli elementi del documento. Siccome i nostri dati sono strutturalmente semplici non abbiamo bisogno di questo tipo di DB.<br>
@@ -63,3 +63,8 @@ Redis, scritto in C da Salvatore Sanfilippo,  è un key-value store open source 
 Le motivazioni che mi hanno spinto a scegliere Redis:
 - **Performance elevate in lettura/scrittura.** Redis, come memcached, memorizza e mantiene i dati in memoria RAM permettendo di effettuare operazioni di lettura e scrittura con elevatissima velocità, salvando i dati su disco in un secondo momento tramite snapshot ad intervalli regolari. Questo tuttavia porta lo svantaggio della perdita di dati residenti in RAM in caso di failure della macchina.
 - **Varietà di tipi di dato.** Redis permette di memorizzare diversi tipi di dato tra cui delle liste, questa feature ci è molto utile per memorizzare le liste di Clicks.
+
+####4.3. Salvataggio dei dati in memoria####
+Per ogni URL creato inseriremo due record in database. Supponiamo che `http://www.google.it` sia l'url originale da accorgiare e `http://shortify.com/45dfa`sia l'url abbreviato. Allora in database salveremo:<br>
+`<"45dfa", "http://www.google.it">` Complessità lettura/scrittura: O(1).<br>
+`<"45dfa:clicks", Lista di Clicks> dove la lista di Clicks in realtà è una lista di stringhe JSON che possono essere facilmente convertite in oggetti di tipo Click dall'application server. Complessità lettura intera lista: O(n), complessità scrittura elemento in coda: O(1).
