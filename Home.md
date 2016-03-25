@@ -54,4 +54,7 @@ Dato che i click devono essere organizzati in base all'URL associato, possiamo r
 Esempio: `<af43b,List<Click>>` `<alias,List<Click>>`
 
 ####4.2. Analisi del database####
-![](http://findicons.com/files/icons/1686/led/16/cross.png) <font color="red">Graph-oriented DBs</font>
+![](http://findicons.com/files/icons/1686/led/16/cross.png)**Graph-oriented DBs** Non ci sono grafi o relazioni complesse da memorizzare, pertanto questo tipo di DB non è adatto.<br>
+![](http://findicons.com/files/icons/1686/led/16/cross.png)**Column-oriented DBs** Questo tipo di DB memorizza e categorizza i dati per colonna, permettendo di effettuare rapidamente operazioni su particolari colonne senza dover leggere interamente ogni riga, ad esempio, calcolare la media di tutti i valori di una specifica colonna. Non è adatto per il nostro scopo.<br>
+![](http://findicons.com/files/icons/1686/led/16/cross.png)**Document-oriented DBs** Questo tipo di DB permette di memorizzare dati in forma di documento strutturato e permettono di effettuare query sugli elementi del documento. Siccome i nostri dati sono strutturalmente semplici non abbiamo bisogno di questo tipo di DB.<br>
+![](http://help.adobe.com/it_IT/acrobat/pro/using/images/A_Accept_Sm_N.png)**Key-Value DBs** Dato che le uniche operazioni richieste dal nostro servizio sono quelle di lettura e scrittura di coppie chiave-valore per intero, senza operazioni sui valori, un database key-value è la scelta più appropriata.<br>
