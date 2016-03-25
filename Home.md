@@ -81,4 +81,10 @@ L'application server comunica con il client attraverso HTTP. Vengono impostate d
 - *metodo GET http://localhost:4567/:shorturl* utilizzata dal client per richiedere un redirect all'URL originale associato a :shorturl. L'application server restituisce un JSON contenente l'URL richiesto. (es. http://localhost:4567/45fa2)<br>
 - Se all'interno di :shorturl è contenuto il simbolo *+* al termine, allora l'application server restituirà un JSON contenente sia l'URL originale associato più tutte le statistiche calcolate dal server. Il client provvederà a mostrare la preview del link e le statistiche all'utente. (es. http://localhost:4567/45fa2+)<br>
 - *metodo POST http://localhost:4567/inserturl* utilizzata dal client per richiedere un URL abbreviato, l'URL da accorciare viene passato al server all'interno del request body in formato JSON. Se l'utente ha richiesto un alias personalizzato, anche questo viene passato nel request body. L'application server restituisce al client un JSON contenente l'abbreviazione associata all'URL, il client poi provvede a costruire l'URL completo e a mostrarlo all'utente.<br>
-In tutti i casi dalle request vengono anche estrapolate informazioni relative all'useragent e all'ip dell'utente per l'inserimento dei click in database.
+In tutti i casi dalle request vengono anche estrapolate informazioni relative all'useragent e all'ip dell'utente per l'inserimento dei click in database.<br><br>
+**Populator**<br>
+Il populator viene invocato ad avvio del server e provvede ad inserire all'interno del database, se non già presenti, un certo numero di URL e click casuali.<br><br>
+**Geolocalizzazione utente**<br>
+La geolocalizzazione dell'utente avviene analizzando l'ip attraverso il servizio [Maxmind](http://dev.maxmind.com/). Il codice è implementato nel package utilities.<br><br>
+**Filtro profanità**<br>
+Gli alias personalizzati inseriti dall'utente vengono filtrati prima dell'inserimento, al momento il server filtra gli alias basandosi su una lista di parole proibite in lingua inglese. Il codice e la lista in formato testo è implementata nel package utilities.
