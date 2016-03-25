@@ -85,7 +85,7 @@ In tutti i casi dalle request vengono anche estrapolate informazioni relative al
 
 **Generazione URL abbreviato**<br>
 L'abbreviazione viene generata generando un hash dell'URL originale attraverso con l'algoritmo [SHA-1](https://en.wikipedia.org/wiki/SHA-1). L'hash viene convertito in esadecimale e vengono conservate solo i primi cinque caratteri. In caso di collisione, si procede a conservare anziche' i primi cinque caratteri, la stringa dal secondo al sesto carattere e cosi via, avanzando sempre di una posizione.<br>
-**IMPORTANTE:** Quando un utente richiede l'abbreviazione di URL già presente in database il server non ne crea uno nuovo ma bensì restituisce quello già presente in database, questo perchè grazie all'hash dell'URL è possibile individuare subito se questo è gia presente o meno. Questo non vale per gli alias personalizzati.<br>
+**IMPORTANTE:** Quando un utente richiede l'abbreviazione di URL già presente in database il server non ne crea uno nuovo ma bensì restituisce quello già presente in database, questo perchè grazie all'hash dell'URL è possibile individuare subito se questo è gia presente o meno. Questo non vale per gli alias personalizzati.<br><br>
 **Populator**<br>
 Il populator viene invocato ad avvio del server e provvede ad inserire all'interno del database, se non già presenti, un certo numero di URL e click casuali.<br><br>
 **Geolocalizzazione utente**<br>
