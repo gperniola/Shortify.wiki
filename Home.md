@@ -111,13 +111,16 @@ Il client è stato progettato come una Single Page Application scritta in Angula
 2. L'applicazione calcola l'hash dell'URL e controlla se è già presente in database. (*[EXISTS](http://redis.io/commands/EXISTS)* : **O(1)**)<br>
 3a. Se non esiste, inserisce l'URL in database (*[SET](http://redis.io/commands/SET)* : **O(1)**)<br>
 3b. Se esiste, recupera l'URL dal database (*[GET](http://redis.io/commands/GET)* : **O(1)**)<br>
-4. Restituisce l'abbreviazione al client.<br><br>
+4. Inserisce in database un Click contenente i dati dell'utente. (*[RPUSH](http://redis.io/commands/RPUSH)* : **O(1)**)<br>
+5. Restituisce l'abbreviazione al client.<br><br>
 **Abbreviazione di un URL con alias personalizzato**<br>
 1. L'utente inserisce l'URL da accorciare e l'alias personalizzato e preme il pulsante "Shortify!". L'application server riceve i dati.<br>
 2.L'applicazione prova a inserire l'alias in database. (*[SETNX](http://redis.io/commands/SETNX)* : **O(1)**)<br>
-3. L'applicazione restituisce al client l'alias se l'operazione è andata a buon fine o un messaggio di errore se l'alias era già presente in database.<br><be>
+3. Se l'operazione è andata a buon fine, inserisce in database un Click contenente i dati dell'utente. (*[RPUSH](http://redis.io/commands/RPUSH)* : **O(1)**)<br>
+4. L'applicazione restituisce al client l'alias se l'operazione è andata a buon fine o un messaggio di errore se l'alias era già presente in database.<br><br>
 **Richiesta di redirect**<br>
 1. L'utente inserisce un url abbreviato, il client inoltra la richiesta di redirect all'application server.<br>
 2. L'applicazione controlla se l'utente sta richiedendo l'url originale o le statistiche. L'utente sta richiedendo l'url originale.<br>
 3. L'applicazione recupera dal database l'URL. (*[GET](http://redis.io/commands/GET)* : **O(1)**)<br> 
-4. L'applicazione restituisce al client l'URL o un messaggio di errore se non è presente in database.
+4. Se l'URL è presente in database, inserisce in database un Click contenente i dati dell'utente. (*[RPUSH](http://redis.io/commands/RPUSH)* : **O(1)**)<br>
+5. L'applicazione restituisce al client l'URL o un messaggio di errore se non è presente in database.
