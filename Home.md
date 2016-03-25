@@ -90,6 +90,8 @@ L'abbreviazione viene generata generando un hash dell'URL originale attraverso c
 L'utente può scegliere di utilizzare un proprio alias al posto dell'abbreviazione generata con l'hash, in questo caso l'alias viene memorizzato in database nel campo chiave come se fosse un abbreviazione generata.<br><br>
 **Filtro profanità**<br>
 Gli alias personalizzati inseriti dall'utente vengono filtrati prima dell'inserimento, al momento il server filtra gli alias basandosi su una lista di parole proibite in lingua inglese. Il codice e la lista in formato testo è implementata nel package utilities.<br><br>
+**Analisi statistiche**<br>
+Le statistiche vengono calcolate quando richiestE dall'utente attraverso l'apposito metodo HTTP GET. L'applicazione provvede a caricare dal database l'intera lista dei click e crea un nuovo oggetto Statistics che si occupa di calcolare le informazioni richieste. Queste informazioni vengono poi convertite in JSON e restituite al client.<br><br>
 **Populator**<br>
 Il populator viene invocato ad avvio del server e provvede ad inserire all'interno del database, se non già presenti, un certo numero di URL e click casuali. Il codice è implementato nel package utilities.<br><br>
 **Geolocalizzazione utente**<br>
