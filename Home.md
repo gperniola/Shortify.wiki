@@ -38,7 +38,15 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 ####4.1. Dati da modellare####
 **URL originale** (es. *https://www.youtube.com/watch?v=dQw4w9WgXcQ*)<br>
 **URL abbreviato** (es. *[http://shortify.com/af43b](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br>
-**URL con alias personalizzato** (es. *[http://shortify.com/alias](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br><br>
-
+**URL con alias personalizzato** (es. *[http://shortify.com/alias](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br>
 Notiamo che un URL abbreviato o un alias può essere associato ad un solo URL originale, quindi possiamo modellare questi tre dati come coppie di stringhe chiave-valore, dove la chiave è rappresentata dall'abbreviazione o dall'alias.<br>
-Esempio: `<af43b,http://www.facebook.com> <alias,http://www.google.it>`
+Esempio: `<af43b,http://www.facebook.com> <alias,http://www.google.it>`<br><br>
+**Statistiche (per URL):** Data creazione link, Data e posizione geografica dell'ultimo click, Grafico dei browsers utilizzati dagli utenti, Grafico della posizione geografica degli utenti.<br>
+Per creare queste statistiche dobbiamo analizzare i dati degli utenti utilizzano il link, creiamo quindi un entità **Click** che possiede i seguenti campi:<br>
+- URL associato al click
+- ip dell'utente che ha cliccato sul link
+- la sua posizione geografica
+- data del click
+- browser utilizzato
+Siccome le statistiche devono essere ricalcolate ogni qual volta un utente clicca nuovamente sul link, non le memorizzeremo in database ma le ricalcoleremo ogni volta che un utente le richiederà. Memorizzeremo invece i Click degli utenti, utilizzeremo quindi una **Lista di Click** dove il primo elemento contiene i dati dell'utente che ha richiesto la creazione del link mentre l'ultimo elemento rappresenta l'ultimo click effettuato (i nuovi click verranno sempre aggiunti  in coda).<br>
+Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) ai click e il valore è la lista di click: `<af43b,List<Click>>`.
