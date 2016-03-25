@@ -71,4 +71,6 @@ Per ogni URL creato inseriremo due record in database. Supponiamo che `http://ww
 
 <br><br>
 ###5. Application server###
-####5.1. Diagramma delle dipendenze####
+####5.1. Diagrammi delle dipendenze####
+![](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/Shortify-server/javadoc/diagram.png)<br>
+![](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/Shortify-server/javadoc/mavendiagram.png)
