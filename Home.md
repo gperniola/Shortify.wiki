@@ -103,5 +103,10 @@ La geolocalizzazione dell'utente avviene analizzando l'ip attraverso il servizio
 I test sono stati effettuati con JUnit sulle classi *Services.class* e *URLServices.class* che racchiudono i servizi principali offerti dall'applicazione. E' possibile trovare una descrizione dei vari test effettuati consultando la [JavaDoc](https://github.com/GruppoPBDMNG-8/Shortify/tree/master/Shortify-server/javadoc).<br><br>
 
 ###6. Web server e client###
-Il client è stato progettato come una Single Page Application scritta in AngularJS con il supporto di Yeoman e Grunt nella fase di sviluppo. Il client si occupa anche di assicurarsi che i dati inseriti dall'utente (URL da abbreviare e alias personalizzato) siano validi, in caso di un errore nei dati inseriti viene presentato all'utente un messaggio di errore e si blocca l'inoltro dei dati all'application server finché l'utente non ha corretto i suoi dati.
+Il client è stato progettato come una Single Page Application scritta in AngularJS con il supporto di Yeoman e Grunt nella fase di sviluppo. Il client si occupa anche di assicurarsi che i dati inseriti dall'utente (URL da abbreviare e alias personalizzato) siano validi, in caso di un errore nei dati inseriti viene presentato all'utente un messaggio di errore e si blocca l'inoltro dei dati all'application server finché l'utente non ha corretto i suoi dati.<br><br>
+
+###7. Analisi del costo delle operazioni###
+**Abbreviazione di un URL**<br>
+1. L'utente inserisce l'URL da accorciare e preme il pulsante "Shortify!". L'application server riceve i dati.
+2. L'applicazione calcola l'hash dell'URL e controlla se è già presente in database. (*[EXISTS](http://redis.io/commands/EXISTS)* : **O(1)**)
 
