@@ -34,3 +34,5 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 
 <br><br>
 ###4. Database e modello dei dati
+#####4.1. Dati da modellare#####
+**URL originale** (es. *https://www.youtube.com/watch?v=oHg5SJYRHA0*)
