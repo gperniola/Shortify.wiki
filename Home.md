@@ -27,6 +27,8 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 
 **Vincolo1:** Il client deve essere progettato come Single Page Application (SPA). L'interfaccia utente deve risultare semplice, essenziale e intuitiva da utilizzare.
 
+**Vincolo 2: E' essenziale che i servizi offerti, in particolare la funzione di redirect, siano erogati con la massima velocità possibile. L'URL shortener non deve rallentare o bloccare la navigazione dell'utente sul web.
+
 <br><br>
 ###3. Architettura del sistema e componenti utilizzati
 ![Architettura e componenti](http://s7.postimg.org/ldnl7mx8r/Architecture.png)
