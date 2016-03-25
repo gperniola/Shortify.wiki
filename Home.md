@@ -97,3 +97,6 @@ Il populator viene invocato ad avvio del server e provvede ad inserire all'inter
 **Geolocalizzazione utente**<br>
 La geolocalizzazione dell'utente avviene analizzando l'ip attraverso il servizio [Maxmind](http://dev.maxmind.com/). Il codice è implementato nel package utilities.<br><br>
 
+####5.3. Test automatizzati####
+I test sono stati effettuati con JUnit sulle classi *Services.class* e *URLServices.class* che racchiudono i servizi principali offerti dall'applicazione. E' possibile trovare una descrizione dei vari test effettuati consultando la [JavaDoc](https://github.com/GruppoPBDMNG-8/Shortify/tree/master/Shortify-server/javadoc). 
+
