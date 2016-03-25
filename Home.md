@@ -71,6 +71,14 @@ Per ogni URL creato inseriremo due record in database. Supponiamo che `http://ww
 
 <br><br>
 ###5. Application server###
+Per informazioni relative a classi e metodi implementati, consultare la [JavaDoc](https://github.com/GruppoPBDMNG-8/Shortify/tree/master/Shortify-server/javadoc).
 ####5.1. Diagrammi delle dipendenze####
 ![](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/Shortify-server/javadoc/diagram.png)<br>
-![](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/Shortify-server/javadoc/mavendiagram.png)
+![](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/Shortify-server/javadoc/mavendiagram.png)<br>
+####5.2. Servizi implementati####
+**Servizi REST**<br>
+L'application server comunica con il client attraverso HTTP. Vengono impostate due routes in ascolto:
+- *metodo GET http://localhost:4567/:shorturl* utilizzata dal client per richiedere un redirect all'URL originale associato a :shorturl. L'application server restituisce un JSON contenente l'URL richiesto. (es. http://localhost:4567/45fa2)<br>
+- Se all'interno di :shorturl è contenuto il simbolo *+* al termine, allora l'application server restituirà un JSON contenente sia l'URL originale associato più tutte le statistiche calcolate dal server. Il client provvederà a mostrare la preview del link e le statistiche all'utente. (es. http://localhost:4567/45fa2+)<br>
+- *metodo POST http://localhost:4567/inserturl* utilizzata dal client per richiedere un URL abbreviato, l'URL da accorciare viene passato al server all'interno del request body in formato JSON. Se l'utente ha richiesto un alias personalizzato, anche questo viene passato nel request body. L'application server restituisce al client un JSON contenente l'abbreviazione associata all'URL, il client poi provvede a costruire l'URL completo e a mostrarlo all'utente.<br>
+In tutti i casi dalle request vengono anche estrapolate informazioni relative all'useragent e all'ip dell'utente per l'inserimento dei click in database.
