@@ -107,6 +107,7 @@ Il client è stato progettato come una Single Page Application scritta in Angula
 
 ###7. Analisi del costo delle operazioni###
 **Abbreviazione di un URL**<br>
-1. L'utente inserisce l'URL da accorciare e preme il pulsante "Shortify!". L'application server riceve i dati.
-2. L'applicazione calcola l'hash dell'URL e controlla se è già presente in database. (*[EXISTS](http://redis.io/commands/EXISTS)* : **O(1)**)
+1. L'utente inserisce l'URL da accorciare e preme il pulsante "Shortify!". L'application server riceve i dati.<br>
+2. L'applicazione calcola l'hash dell'URL e controlla se è già presente in database. (*[EXISTS](http://redis.io/commands/EXISTS)* : **O(1)**)<br>
+3a. Se non esiste, inserisce l'URL in database (*[SET](http://redis.io/commands/SET)* : **O(1)**)<br>
 
