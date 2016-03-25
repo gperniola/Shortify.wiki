@@ -50,4 +50,7 @@ Per creare queste statistiche dobbiamo analizzare i dati degli utenti utilizzano
 - browser utilizzato
 
 Siccome le statistiche devono essere ricalcolate ogni qual volta un utente clicca nuovamente sul link, non le memorizzeremo in database ma le ricalcoleremo ogni volta che un utente le richiederà. Memorizzeremo invece i Click degli utenti, utilizzeremo quindi una **Lista di Click** dove il primo elemento contiene i dati dell'utente che ha richiesto la creazione del link mentre l'ultimo elemento rappresenta l'ultimo click effettuato (i nuovi click verranno sempre aggiunti  in coda).<br>
-Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) ai click e il valore è la lista di click: `<af43b,List<Click>>`.
+Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) ai click e il valore è la lista di click: **<abbreviazione o alias, Lista di Click><br>
+Esempio:<br>
+`<af43b,List<Click>>`
+`<alias,List<Click>>`
