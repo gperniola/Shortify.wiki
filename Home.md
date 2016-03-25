@@ -42,4 +42,5 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 
 Notiamo che un URL abbreviato o un alias può essere associato ad un solo URL originale, quindi possiamo modellare questi tre dati come coppie di stringhe chiave-valore, dove la chiave è rappresentata dall'abbreviazione o dall'alias.<br>
 Esempio:<br>
-`<af43b,www.facebook.com>`
+`<af43b,http://www.facebook.com>
+    <alias,http://www.google.it>`
