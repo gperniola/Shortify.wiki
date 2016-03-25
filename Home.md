@@ -123,4 +123,10 @@ Il client è stato progettato come una Single Page Application scritta in Angula
 2. L'applicazione controlla se l'utente sta richiedendo l'url originale o le statistiche. L'utente sta richiedendo l'url originale.<br>
 3. L'applicazione recupera dal database l'URL. (*[GET](http://redis.io/commands/GET)* : **O(1)**)<br> 
 4. Se l'URL è presente in database, inserisce in database un Click contenente i dati dell'utente. (*[RPUSH](http://redis.io/commands/RPUSH)* : **O(1)**)<br>
-5. L'applicazione restituisce al client l'URL o un messaggio di errore se non è presente in database.
+5. L'applicazione restituisce al client l'URL o un messaggio di errore se non è presente in database.<br><br>
+**Richiesta di statistiche**<br>
+1. L'utente inserisce un url abbreviato seguito dal simbolo +, il client inoltra la richiesta di redirect all'application server.<br>
+2. L'applicazione controlla se l'utente sta richiedendo l'url originale o le statistiche. L'utente sta richiedendo le statistiche dell'url.<br>
+3.L'applicazione recupera l'URL originale dal database. (*[GET](http://redis.io/commands/GET)* : **O(1)**)<br> 
+4. L'applicazione recupera dal database la lista dei Click (lunghezza n) e calcola le statistiche. (*[LRANGE](http://redis.io/commands/LRANGE)* : **O(n)**)<br> 
+5. L'applicazione restituisce al client l'URL e le relative statistiche.
