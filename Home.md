@@ -67,4 +67,4 @@ Le motivazioni che mi hanno spinto a scegliere Redis:
 ####4.3. Salvataggio dei dati in memoria####
 Per ogni URL creato inseriremo due record in database. Supponiamo che `http://www.google.it` sia l'url originale da accorgiare e `http://shortify.com/45dfa`sia l'url abbreviato. Allora in database salveremo:<br>
 `<"45dfa", "http://www.google.it">` Complessità lettura/scrittura: O(1).<br>
-`<"45dfa:clicks", Lista di Clicks> dove la lista di Clicks in realtà è una lista di stringhe JSON che possono essere facilmente convertite in oggetti di tipo Click dall'application server. Complessità lettura intera lista: O(n), complessità scrittura elemento in coda: O(1).
+`<"45dfa:clicks", Lista di Clicks>` dove la lista di Clicks in realtà è una lista di stringhe JSON che possono essere facilmente convertite in oggetti di tipo Click dall'application server. Complessità lettura intera lista: O(n), complessità scrittura elemento in coda: O(1).
