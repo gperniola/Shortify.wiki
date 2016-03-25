@@ -1,6 +1,7 @@
 <h1 align="center">Shortify URL shortener</h1>
 <h6 align="center">Creato da Giuseppe Perniola (mat. 542844)</h6>
-<h6 align="center">Esame di Progettazione di basi di dati con modelli di nuova generazione</h6>
+<h6 align="center">Esame di Progettazione di basi di dati con modelli di nuova generazione (Prof. F. Fumarola)</h6>
+<h6 align="center"> Corso di Informatica, Università degli studi di Bari Aldo Moro</h6>
 
 ***
 
