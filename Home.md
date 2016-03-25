@@ -25,9 +25,9 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 
 **R5. Funzione di calcolo e visualizzazione di statistiche relative all'URL:** L'utente, dalla pagina principale di Shortify, deve poter visualizzare alcune statistiche relative all'URL come ad esempio: data di creazione dell'URL abbreviato, numero, località e browser utilizzato degli utenti che hanno cliccato sul link, data dell'ultimo click.
 
-**Vincolo1:** Il client deve essere progettato come Single Page Application (SPA). L'interfaccia utente deve risultare semplice, essenziale e intuitiva da utilizzare.
+**Vincolo 1:** Il client deve essere progettato come Single Page Application (SPA). L'interfaccia utente deve risultare semplice, essenziale e intuitiva da utilizzare.
 
-**Vincolo 2: E' essenziale che i servizi offerti, in particolare la funzione di redirect, siano erogati con la massima velocità possibile. L'URL shortener non deve rallentare o bloccare la navigazione dell'utente sul web.
+**Vincolo 2:** E' essenziale che i servizi offerti, in particolare la funzione di redirect, siano erogati con la massima velocità possibile. L'URL shortener non deve rallentare o bloccare la navigazione dell'utente sul web.
 
 <br><br>
 ###3. Architettura del sistema e componenti utilizzati
@@ -100,7 +100,7 @@ Il populator viene invocato ad avvio del server e provvede ad inserire all'inter
 La geolocalizzazione dell'utente avviene analizzando l'ip attraverso il servizio [Maxmind](http://dev.maxmind.com/). Il codice è implementato nel package utilities.<br><br>
 
 ####5.3. Test automatizzati####
-I test sono stati effettuati con JUnit sulle classi *Services.class* e *URLServices.class* che racchiudono i servizi principali offerti dall'applicazione. E' possibile trovare una descrizione dei vari test effettuati consultando la [JavaDoc](https://github.com/GruppoPBDMNG-8/Shortify/tree/master/Shortify-server/javadoc).
+I test sono stati effettuati con JUnit sulle classi *Services.class* e *URLServices.class* che racchiudono i servizi principali offerti dall'applicazione. E' possibile trovare una descrizione dei vari test effettuati consultando la [JavaDoc](https://github.com/GruppoPBDMNG-8/Shortify/tree/master/Shortify-server/javadoc).<br><br>
 
 ###6. Web server e client###
 Il client è stato progettato come una Single Page Application scritta in AngularJS con il supporto di Yeoman e Grunt nella fase di sviluppo. Il client si occupa anche di assicurarsi che i dati inseriti dall'utente (URL da abbreviare e alias personalizzato) siano validi, in caso di un errore nei dati inseriti viene presentato all'utente un messaggio di errore e si blocca l'inoltro dei dati all'application server finché l'utente non ha corretto i suoi dati.
