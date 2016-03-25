@@ -41,6 +41,4 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 **URL con alias personalizzato** (es. *[http://shortify.com/alias](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br><br>
 
 Notiamo che un URL abbreviato o un alias può essere associato ad un solo URL originale, quindi possiamo modellare questi tre dati come coppie di stringhe chiave-valore, dove la chiave è rappresentata dall'abbreviazione o dall'alias.<br>
-Esempio:<br>
-```<af43b,http://www.facebook.com>
-    <alias,http://www.google.it>```
+Esempio: `<af43b,http://www.facebook.com> <alias,http://www.google.it>`
