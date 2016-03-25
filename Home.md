@@ -36,6 +36,10 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 <br><br>
 ###4. Database e modello dei dati
 ####4.1. Dati da modellare####
-**URL originale** (es. *https://www.youtube.com/watch?v=oHg5SJYRHA0*)<br>
+**URL originale** (es. *https://www.youtube.com/watch?v=dQw4w9WgXcQ*)<br>
 **URL abbreviato** (es. *[http://shortify.com/af43b](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br>
-**URL con alias personalizzato** (es. *[http://shortify.com/alias](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br>
+**URL con alias personalizzato** (es. *[http://shortify.com/alias](https://github.com/GruppoPBDMNG-8/Shortify/wiki#41-dati-da-modellare)*)<br><br>
+
+Notiamo che un URL abbreviato o un alias può essere associato ad un solo URL originale, quindi possiamo modellare questi tre dati come coppie di stringhe chiave-valore, dove la chiave è rappresentata dall'abbreviazione o dall'alias.<br>
+Esempio:<br>
+`<af43b,www.facebook.com>`
