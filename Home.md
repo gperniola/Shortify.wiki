@@ -54,4 +54,4 @@ Dato che i click devono essere organizzati in base all'URL associato, possiamo r
 Esempio: `<af43b,List<Click>>` `<alias,List<Click>>`
 
 ####4.2. Analisi del database####
-![](http://s15.postimg.org/xbk0d1vdj/cross_1.png) <font color="red">Graph-oriented DBs</font>
+![](http://findicons.com/files/icons/1686/led/16/cross.png) <font color="red">Graph-oriented DBs</font>
