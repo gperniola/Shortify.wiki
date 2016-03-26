@@ -44,7 +44,7 @@ Il sistema è stato costruito seguendo l'architettura three-tiers. Il web client
 Notiamo che un URL abbreviato o un alias può essere associato ad un solo URL originale, quindi possiamo modellare questi tre dati come coppie di stringhe chiave-valore, dove la chiave è rappresentata dall'abbreviazione o dall'alias.<br>
 Esempio: `<af43b,http://www.facebook.com> <alias,http://www.google.it>`<br><br>
 **Statistiche (per URL):** Data creazione link, Data e posizione geografica dell'ultimo click, Grafico dei browsers utilizzati dagli utenti, Grafico della posizione geografica degli utenti.<br>
-Per creare queste statistiche dobbiamo analizzare i dati degli utenti utilizzano il link, creiamo quindi un entità **Click** che possiede i seguenti campi:
+Per creare queste statistiche dobbiamo analizzare i dati degli utenti che utilizzano il link, creiamo quindi un entità **Click** che possiede i seguenti campi:
 - URL associato al click
 - ip dell'utente che ha cliccato sul link
 - la sua posizione geografica
@@ -52,7 +52,7 @@ Per creare queste statistiche dobbiamo analizzare i dati degli utenti utilizzano
 - browser utilizzato
 
 Siccome le statistiche devono essere ricalcolate ogni qual volta un utente clicca nuovamente sul link, non le memorizzeremo in database ma le ricalcoleremo ogni volta che un utente le richiederà. Memorizzeremo invece i Click degli utenti, utilizzeremo quindi una **Lista di Click** dove il primo elemento contiene i dati dell'utente che ha richiesto la creazione del link mentre l'ultimo elemento rappresenta l'ultimo click effettuato (i nuovi click verranno sempre aggiunti  in coda).<br>
-Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) ai click e il valore è la lista di click: **`<abbreviazione o alias, Lista di Click>`**<br>
+Dato che i click devono essere organizzati in base all'URL associato, possiamo raffinare ancora questa modellazione: eliminiamo dall'oggetto click il campo *"URL associato al click"* e memorizziamo i click come coppie chiave-valore dove la chiave è l'URL associato (o meglio, l'URL abbreviato) e il valore è la lista di click: **`<abbreviazione o alias, Lista di Click>`**<br>
 Esempio: `<af43b,List<Click>>` `<alias,List<Click>>`
 
 ####4.2. Analisi del database utilizzato####
@@ -83,17 +83,18 @@ L'application server comunica con il client attraverso HTTP. Vengono impostate d
 - *metodo GET http://localhost:4567/:shorturl* utilizzata dal client per richiedere un redirect all'URL originale associato a :shorturl. L'application server restituisce un JSON contenente l'URL richiesto. (es. http://localhost:4567/45fa2)<br>
 - Se all'interno di :shorturl è contenuto il simbolo *+* al termine, allora l'application server restituirà un JSON contenente sia l'URL originale associato più tutte le statistiche calcolate dal server. Il client provvederà a mostrare la preview del link e le statistiche all'utente. (es. http://localhost:4567/45fa2+)<br>
 - *metodo POST http://localhost:4567/inserturl* utilizzata dal client per richiedere un URL abbreviato, l'URL da accorciare viene passato al server all'interno del request body in formato JSON. Se l'utente ha richiesto un alias personalizzato, anche questo viene passato nel request body. L'application server restituisce al client un JSON contenente l'abbreviazione associata all'URL, il client poi provvede a costruire l'URL completo e a mostrarlo all'utente.<br>
+
 In tutti i casi dalle request vengono anche estrapolate informazioni relative all'useragent e all'ip dell'utente per l'inserimento dei click in database.<br>
 
 **Generazione URL abbreviato**<br>
-L'abbreviazione viene generata generando un hash dell'URL originale attraverso con l'algoritmo [SHA-1](https://en.wikipedia.org/wiki/SHA-1). L'hash viene convertito in esadecimale e vengono conservate solo i primi cinque caratteri. In caso di collisione, si procede a conservare anziche' i primi cinque caratteri, la stringa dal secondo al sesto carattere e cosi via, avanzando sempre di una posizione.<br>
-**IMPORTANTE:** Quando un utente richiede l'abbreviazione di URL già presente in database il server non ne crea uno nuovo ma bensì restituisce quello già presente in database, questo perchè grazie all'hash dell'URL è possibile individuare subito se questo è gia presente o meno. Questo non vale per gli alias personalizzati.<br><br>
+L'abbreviazione viene generata generando un hash dell'URL originale con l'algoritmo [SHA-1](https://en.wikipedia.org/wiki/SHA-1). L'hash viene convertito in esadecimale e vengono conservate solo i primi cinque caratteri. In caso di collisione, si procede a conservare anziché i primi cinque caratteri, la stringa dal secondo al sesto carattere e cosi via, avanzando sempre di una posizione.<br>
+**IMPORTANTE:** Quando un utente richiede l'abbreviazione di URL già presente in database il server non ne crea uno nuovo ma bensì restituisce quello già presente in database, questo perché grazie all'hash dell'URL è possibile individuare subito se è già memorizzato. Questo non vale per gli alias personalizzati.<br><br>
 **Inserimento alias personalizzati**<br>
-L'utente può scegliere di utilizzare un proprio alias al posto dell'abbreviazione generata con l'hash, in questo caso l'alias viene memorizzato in database nel campo chiave come se fosse un abbreviazione generata.<br><br>
+L'utente può scegliere di utilizzare un proprio alias al posto dell'abbreviazione generata con l'hash, in questo caso l'alias viene memorizzato in database nel campo chiave come se fosse un abbreviazione generata da un hash.<br><br>
 **Filtro profanità**<br>
-Gli alias personalizzati inseriti dall'utente vengono filtrati prima dell'inserimento, al momento il server filtra gli alias basandosi su una lista di parole proibite in lingua inglese. Il codice e la lista in formato testo è implementata nel package utilities.<br><br>
+Gli alias personalizzati inseriti dall'utente vengono filtrati prima dell'inserimento. Al momento il server filtra gli alias basandosi su una lista di parole proibite in lingua inglese. Il codice e la lista in formato testo è implementata nel package utilities e nella cartella resources.<br><br>
 **Analisi statistiche**<br>
-Le statistiche vengono calcolate quando richiestE dall'utente attraverso l'apposito metodo HTTP GET. L'applicazione provvede a caricare dal database l'intera lista dei click e crea un nuovo oggetto Statistics che si occupa di calcolare le informazioni richieste. Queste informazioni vengono poi convertite in JSON e restituite al client.<br><br>
+Le statistiche vengono calcolate quando richieste dall'utente attraverso l'apposito metodo HTTP GET. L'applicazione provvede a caricare dal database l'intera lista dei click e crea un nuovo oggetto Statistics che si occupa di calcolare le informazioni richieste. Queste informazioni vengono poi convertite in JSON e restituite al client.<br><br>
 **Populator**<br>
 Il populator viene invocato ad avvio del server e provvede ad inserire all'interno del database, se non già presenti, un certo numero di URL e click casuali. Il codice è implementato nel package utilities.<br><br>
 **Geolocalizzazione utente**<br>
@@ -104,7 +105,7 @@ I test sono stati effettuati con JUnit sulle classi *Services.class* e *URLServi
 Per eseguire i test consultare la guida d'installazione presente nel file [README.md](https://github.com/GruppoPBDMNG-8/Shortify/blob/master/README.md)<br><br>
 
 ###6. Web server e client###
-Il client è stato progettato come una Single Page Application scritta in AngularJS con il supporto di Yeoman e Grunt nella fase di sviluppo. Il client si occupa anche di assicurarsi che i dati inseriti dall'utente (URL da abbreviare e alias personalizzato) siano validi, in caso di un errore nei dati inseriti viene presentato all'utente un messaggio di errore e si blocca l'inoltro dei dati all'application server finché l'utente non ha corretto i suoi dati.<br><br>
+Il client è stato progettato come una Single Page Application scritta in AngularJS con il supporto di Yeoman e Grunt nella fase di sviluppo. Il client, oltre a fornire l'interfaccia grafica all'utente, si occupa anche di assicurarsi che i dati inseriti (URL da abbreviare e alias personalizzato) siano validi. In caso di un errore nei dati inseriti viene presentato all'utente un messaggio di errore e viene bloccato l'inoltro dei dati all'application server finché i dati  non sono stati corretti.<br><br>
 
 ###7. Analisi del costo delle operazioni###
 **Abbreviazione di un URL**<br>
