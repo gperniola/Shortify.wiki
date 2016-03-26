@@ -16,7 +16,7 @@ Tali siti convertono i link di partenza in indirizzi che riportano il dominio de
 **Sono più eleganti:** al di là del risparmio di spazio, che è un reale problema solo per Twitter dato il limite dei 140 caratteri, non si può negare che un link abbreviato sia anche più bello da vedere e meno invasivo. Inoltre molti servizi di URL shortnening permettono di creare dei Vanity URL, ovvero URL abbreviate personalizzate che riflettono il nome del brand.<br>
 **Incoraggiano la condivisione:** immaginate una URL come quella descritta nel punto sopra, lunga diverse decine (se non un centinaio) di caratteri e contenente pattern complessi. Sarà praticamente impossibile da memorizzare. Le URL accorciate sono più facili da scrivere, copiare e condividere, quindi incoraggiano la diffusione virale.<br>
 **Tracciano i click:** alcuni software di URL shortening mettono a disposizione alcune statistiche di base relativamente al link condiviso, perlopiù numero di clicks, referrer di provenienza, dati su browser e sistema operativo e suddivisione per area geografica, in aggiunta ad altri dati che possono essere diversi da un software all’altro oppure disponibili solo previa creazione di un account. È un ottimo modo per monitorare l’efficacia di link distribuiti.<br>
-*[(fonte: tsw.it)](http://www.tsw.it/digital-marketing/analytics/url-shortener-e-analytics-come-assicurare-un-tracciamento-corretto/)*
+*(fonte: [tsw.it](http://www.tsw.it/digital-marketing/analytics/url-shortener-e-analytics-come-assicurare-un-tracciamento-corretto/))*
 
 <br><br>
 ###2. Analisi dei requisiti
